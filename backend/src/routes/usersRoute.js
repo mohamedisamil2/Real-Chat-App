@@ -1,15 +1,13 @@
 import express from "express";
+import { protect } from "../middleware/authMiddleware.js";
+import { authUser, getProfileUser, logoutUser, registerUser, updateUserProfile } from "../controller/usersController.js";
 
 const router = express.Router();
 
-router.get("/login", (req, res) => {
-  res.send("login user successfully");
-});
-router.get("/register", (req, res) => {
-  res.send("register user successfully");
-});
-router.get("/logout", (req, res) => {
-  res.send("logout user successfully");
-});
+router.post("/login", authUser);
+router.post("/", registerUser);
+router.post("/logout", logoutUser);
+router.get("/profile", protect, getProfileUser);
+router.put("/profile", protect, updateUserProfile);
 
 export default router;
