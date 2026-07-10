@@ -16,7 +16,7 @@ const router = express.Router();
 // });
 
 router.post("/login", arcjetProtection, authUser);
-router.post("/", arcjetProtection, registerUser);
+router.post("/", registerUser);
 router.post("/logout", arcjetProtection, logoutUser);
 router.get("/profile", protect, arcjetProtection, getProfileUser);
 router.put("/profile", protect, arcjetProtection, updateUserProfile);
