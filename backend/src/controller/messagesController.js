@@ -5,7 +5,7 @@ import Messages from "../models/messagesModel.js";
 // Get All Contact
 const getAllContact = asyncHandler(async (req, res) => {
   console.log("req.user=", req.user);
-  const users = await Users.find({ _id: { $ne: req.userId } }).select(
+  const users = await Users.find({ _id: { $ne: req.user._id } }).select(
     "-password",
   );
   res.status(200).json(users);
@@ -23,7 +23,7 @@ const getMessageByUserId = asyncHandler(async (req, res) => {
       },
       {
         senderId: reciverId,
-        reciverId: req.user._d,
+        reciverId: req.user._id,
       },
     ],
   }).sort({ createdAt: 1 });
