@@ -1,0 +1,65 @@
+import asyncHandler from "express-async-handler";
+import Users from "../models/usersModel.js";
+import Messages from "../models/messagesModel.js";
+
+// Get All Contact
+const getAllContact = asyncHandler(async (req, res) => {
+  console.log("req.user=", req.user);
+  const users = await Users.find({ _id: { $ne: req.userId } }).select(
+    "-password",
+  );
+  res.status(200).json(users);
+});
+
+// get Message By User Id
+const getMessageByUserId = asyncHandler(async (req, res) => {
+  const reciverId = req.params.id;
+
+  const message = await Messages.find({
+    $or: [
+      {
+        senderId: req.user._id,
+        reciverId,
+      },
+      {
+        senderId: reciverId,
+        reciverId: req.user._d,
+      },
+    ],
+  }).sort({ createdAt: 1 });
+  res.status(200).json(message);
+});
+
+// send message to my friend
+const sendMessage = asyncHandler(async (req, res) => {
+  const { text, image } = req.body;
+  const reciverId = req.params.id;
+  const senderId = req.user._id;
+
+  const message = await Messages.create({
+    senderId,
+    reciverId,
+    text,
+    image,
+  });
+
+  // send message in real time if user online socket.io
+
+  res.status(201).json(message);
+});
+
+// Get chat partner
+const getChatPartner = asyncHandler(async (req, res) => {
+  console.log("1- Controller started");
+
+  const myId = req.user._id;
+
+  const message = await Messages.find({
+    $or: [{ senderId: myId }, { reciverId: myId }],
+  });
+  console.log("3- messages:", message);
+  res.status(200).json(message);
+  console.log("4- Response sent");
+});
+
+export { getAllContact, sendMessage, getMessageByUserId, getChatPartner };

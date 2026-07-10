@@ -1,6 +1,8 @@
 import express from "express";
 import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
 import usersRoute from "./routes/usersRoute.js";
+import messagesRoute from "./routes/messagesRoute.js";
 import { errorHandler, notFound } from "./middleware/errorMiddlerware.js";
 import { Env } from "./utils/env.js";
 import { db } from "./config/db.js";
@@ -9,13 +11,21 @@ dotenv.config();
 db();
 const app = express();
 
-const port = Env.PORT || 3000;
+const port = Env.PORT || 5000;
 
 // MiddleWare
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
+app.get("/test", (req, res) => {
+  console.log("Test route reached");
+  res.json({ message: "Server is working" });
+});
+
+// routes
 app.use("/api/user", usersRoute);
+app.use("/api/message", messagesRoute);
 
 app.use(errorHandler);
 app.use(notFound);

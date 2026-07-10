@@ -6,6 +6,8 @@ import { Env } from "../utils/env.js";
 import { sendWelcomeEmail } from "../email/emailHandler.js";
 
 const registerUser = asyncHandler(async (req, res) => {
+  console.log("=== registerUser called ===");
+  console.log(req.body);
   const { name, email, password } = req.body;
 
   // find User is Exists or not Exists

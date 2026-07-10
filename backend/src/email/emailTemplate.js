@@ -59,7 +59,7 @@ font-size:16px;
 font-weight:bold;
 ">
 
-Open Messenger
+Open Chat App
 
 </a>
 
