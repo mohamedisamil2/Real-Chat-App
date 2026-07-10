@@ -1,6 +1,7 @@
 import asyncHandler from "express-async-handler";
 import Users from "../models/usersModel.js";
 import Messages from "../models/messagesModel.js";
+import cloudinary from "../lib/cloudinary.js";
 
 // Get All Contact
 const getAllContact = asyncHandler(async (req, res) => {
@@ -36,11 +37,18 @@ const sendMessage = asyncHandler(async (req, res) => {
   const reciverId = req.params.id;
   const senderId = req.user._id;
 
+  let imageUrl;
+
+  if (image) {
+    const uploadImg = await cloudinary.uploader.upload(image)
+    imageUrl = uploadImg.secure_url;
+  }
+
   const message = await Messages.create({
     senderId,
     reciverId,
     text,
-    image,
+    image:imageUrl,
   });
 
   // send message in real time if user online socket.io
