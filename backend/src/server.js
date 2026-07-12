@@ -1,6 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
+import cors from "cors";
 import usersRoute from "./routes/usersRoute.js";
 import messagesRoute from "./routes/messagesRoute.js";
 import { errorHandler, notFound } from "./middleware/errorMiddlerware.js";
@@ -17,6 +18,7 @@ const port = Env.PORT || 5000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+app.use(cors({ origin: Env.CLIENT_URL, credentials: true }));
 
 app.get("/test", (req, res) => {
   console.log("Test route reached");
