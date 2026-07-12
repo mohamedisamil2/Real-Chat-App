@@ -2,7 +2,7 @@ import BorderAnimated from "../components/BorderAnimated";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema } from "../schema/loginSchema";
-import { authUser } from "../lib/store";
+import { authUser } from "../lib/userStore";
 import {
   Eye,
   EyeOff,

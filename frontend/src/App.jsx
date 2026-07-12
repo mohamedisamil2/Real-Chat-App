@@ -1,12 +1,12 @@
 import { Navigate, Route, Routes } from "react-router";
-import Home from "./pages/Home";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 // import Profile from "./pages/Profile";
-import { authUser } from "./lib/store";
+import { authUser } from "./lib/userStore";
 import { useEffect } from "react";
 import IsLoading from "./components/IsLoading";
 import { Toaster } from "react-hot-toast";
+import Chats from "./pages/Chats";
 
 function App() {
   const { checkAuth, isChecking, auth } = authUser();
@@ -31,7 +31,7 @@ function App() {
       <Routes>
         <Route
           path="/"
-          element={auth ? <Home /> : <Navigate to={"/login"} />}
+          element={auth ? <Chats /> : <Navigate to={"/login"} />}
         />
         <Route
           path="/login"
