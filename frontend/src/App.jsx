@@ -2,22 +2,22 @@ import { Navigate, Route, Routes } from "react-router";
 import Home from "./pages/Home";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
-import Profile from "./pages/Profile";
+// import Profile from "./pages/Profile";
 import { authUser } from "./lib/store";
 import { useEffect } from "react";
 import IsLoading from "./components/IsLoading";
 import { Toaster } from "react-hot-toast";
 
 function App() {
-  const { checkeAuth, isChecking, auth } = authUser();
+  const { checkAuth, isChecking, auth } = authUser();
 
   useEffect(() => {
-    checkeAuth;
-  }, [checkeAuth]);
+    checkAuth();
+  }, [checkAuth]);
 
   console.log({ auth });
 
-  if (!isChecking) return <IsLoading />;
+  if (isChecking) return <IsLoading />;
 
   return (
     <div className="min-h-screen relative bg-slate-600 flex justify-center items-center p-4 overflow-hidden ">
@@ -41,10 +41,10 @@ function App() {
           path="/register"
           element={!auth ? <Register /> : <Navigate to={"/"} />}
         />
-        <Route
+        {/* <Route
           path="/profile"
           element={!auth ? <Profile /> : <Navigate to={"/login"} />}
-        />
+        /> */}
       </Routes>
     </div>
   );

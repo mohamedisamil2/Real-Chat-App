@@ -6,7 +6,7 @@ import { Env } from "../utils/env.js";
 const protect = asyncHandler(async (req, res, next) => {
   // console.log("Cookies:", req.cookies)
   let token = req.cookies?.jwt;
-     
+
   if (token) {
     try {
       const decoded = jwt.verify(token, Env.TOKEN_NODE);
