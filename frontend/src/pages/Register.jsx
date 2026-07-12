@@ -72,7 +72,14 @@ function Register() {
                       />
                     </div>
 
-                    {errors.name && <p>{errors.name.message}</p>}
+                    {errors.name && (
+                      <p
+                        className="text-red-700 mt-1.5"
+                        className="text-red-700 mt-1.5"
+                      >
+                        {errors.name.message}
+                      </p>
+                    )}
                   </div>
                   {/* email */}
                   <div>
@@ -89,7 +96,11 @@ function Register() {
                         className="w-full rounded-xl border border-slate-700 bg-slate-900 py-3 pl-10 pr-4 text-white"
                       />
                     </div>
-                    {errors.email && <p>{errors.email.message}</p>}
+                    {errors.email && (
+                      <p className="text-red-700 mt-1.5">
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
                   {/* password */}
                   <div>
@@ -120,8 +131,13 @@ function Register() {
                         )}
                       </button>
                     </div>
-                    {errors.password && <p>{errors.password.message}</p>}
+                    {errors.password && (
+                      <p className="text-red-700 mt-1.5">
+                        {errors.password.message}
+                      </p>
+                    )}
                   </div>
+                  {/* confirm password */}
                   <div>
                     <label className="block text-slate-200 mb-3">
                       Confirm Password
@@ -144,7 +160,9 @@ function Register() {
                       />
                     </div>
                     {errors.confirmPassword && (
-                      <p>{errors.confirmPassword.message}</p>
+                      <p className="text-red-700 mt-1.5">
+                        {errors.confirmPassword.message}
+                      </p>
                     )}
                   </div>
 
@@ -186,9 +204,15 @@ function Register() {
                     Start Your Journey Today
                   </h3>
                   <div className="mt-4 flex justify-center gap-4">
-                    <span className="inline-flex items-center px-3 py-1 font-medium rounded-full bg-cyan-500/20 text-cyan-300">Free</span>
-                    <span className="inline-flex items-center px-3 py-1 font-medium rounded-full bg-cyan-500/20 text-cyan-300">Easy Setup</span>
-                    <span className="inline-flex items-center px-3 py-1 font-medium rounded-full bg-cyan-500/20 text-cyan-300">Private</span>
+                    <span className="inline-flex items-center px-3 py-1 font-medium rounded-full bg-cyan-500/20 text-cyan-300">
+                      Free
+                    </span>
+                    <span className="inline-flex items-center px-3 py-1 font-medium rounded-full bg-cyan-500/20 text-cyan-300">
+                      Easy Setup
+                    </span>
+                    <span className="inline-flex items-center px-3 py-1 font-medium rounded-full bg-cyan-500/20 text-cyan-300">
+                      Private
+                    </span>
                   </div>
                 </div>
               </div>

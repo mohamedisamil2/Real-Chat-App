@@ -1,18 +1,17 @@
 import express from "express";
-import dotenv from "dotenv";
+// import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import usersRoute from "./routes/usersRoute.js";
 import messagesRoute from "./routes/messagesRoute.js";
 import { errorHandler, notFound } from "./middleware/errorMiddlerware.js";
-import { Env } from "./utils/env.js";
+import { Env } from "../src/utils/env.js";
 import { db } from "./config/db.js";
 
-dotenv.config();
+// dotenv.config();
 db();
-const app = express();
-
 const port = Env.PORT || 5000;
+const app = express();
 
 // MiddleWare
 app.use(express.json());
@@ -20,10 +19,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(cors({ origin: Env.CLIENT_URL, credentials: true }));
 
-app.get("/test", (req, res) => {
-  console.log("Test route reached");
-  res.json({ message: "Server is working" });
-});
+// app.get("/test", (req, res) => {
+//   console.log("Test route reached");
+//   res.json({ message: "Server is working" });
+// });
 
 // routes
 app.use("/api/user", usersRoute);

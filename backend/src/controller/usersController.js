@@ -70,7 +70,7 @@ const authUser = asyncHandler(async (req, res) => {
 // User logout
 
 const logoutUser = asyncHandler(async (req, res) => {
-  const { email, password } = req.body;
+  // const { email, password } = req.body;
   res.cookie("jwt", "", {
     httpOnly: true,
     expires: new Date(0),

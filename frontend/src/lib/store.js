@@ -4,18 +4,20 @@ import toast from "react-hot-toast";
 
 export const authUser = create((set) => ({
   auth: null,
-  isLogedIn: true,
+  isSignIn: false,
+  isChecking: true,
   isSignUp: false,
 
-  login: async () => {
+  checkAuth: async () => {
+    // set({ isChecking: true })
     try {
-      const res = await api.post("/user/login");
+      const res = await api.get("/user/check");
       set({ auth: res.data });
     } catch (error) {
-      console.log("Error in login:", error);
+      console.log("Error in checkAuth:", error);
       set({ auth: null });
     } finally {
-      set({ isLogedIn: false });
+      set({ isChecking: false });
     }
   },
 
@@ -30,6 +32,29 @@ export const authUser = create((set) => ({
       set({ auth: null });
     } finally {
       set({ isSignUp: false });
+    }
+  },
+  login: async (data) => {
+    set({ isSignIn: true });
+    try {
+      const res = await api.post("/user/login", data);
+      set({ auth: res.data });
+      toast.success("User LoggedIn Successfully");
+    } catch (err) {
+      toast.error(err?.data?.message || err.error);
+      set({ auth: null });
+    } finally {
+      set({ isSignIn: false });
+    }
+  },
+  logOut: async () => {
+    try {
+      await api.post("/user/logout");
+      set({ auth: null });
+      toast.success("User Logged out Successfully");
+    } catch (error) {
+      toast.error("Error Logging out");
+      console.log("Logout error:", error);
     }
   },
 }));
