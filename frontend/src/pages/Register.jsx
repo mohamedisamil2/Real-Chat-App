@@ -47,7 +47,7 @@ function Register() {
                   <h2 className="text-2xl font-bold text-slate-200 mb-2">
                     Create Account
                   </h2>
-                  <p className="text-red-700 mt-1.5" className="text-slate-400">Sign Up for a new Account </p>
+                  <p className="text-slate-400">Sign Up for a new Account </p>
                 </div>
                 {/* form */}
                 <form
@@ -72,7 +72,14 @@ function Register() {
                       />
                     </div>
 
-                    {errors.name && <p className="text-red-700 mt-1.5" className="text-red-700 mt-1.5">{errors.name.message}</p>}
+                    {errors.name && (
+                      <p
+                        className="text-red-700 mt-1.5"
+                        className="text-red-700 mt-1.5"
+                      >
+                        {errors.name.message}
+                      </p>
+                    )}
                   </div>
                   {/* email */}
                   <div>
@@ -89,7 +96,11 @@ function Register() {
                         className="w-full rounded-xl border border-slate-700 bg-slate-900 py-3 pl-10 pr-4 text-white"
                       />
                     </div>
-                    {errors.email && <p className="text-red-700 mt-1.5">{errors.email.message}</p>}
+                    {errors.email && (
+                      <p className="text-red-700 mt-1.5">
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
                   {/* password */}
                   <div>
@@ -120,7 +131,11 @@ function Register() {
                         )}
                       </button>
                     </div>
-                    {errors.password && <p className="text-red-700 mt-1.5">{errors.password.message}</p>}
+                    {errors.password && (
+                      <p className="text-red-700 mt-1.5">
+                        {errors.password.message}
+                      </p>
+                    )}
                   </div>
                   {/* confirm password */}
                   <div>
@@ -145,7 +160,9 @@ function Register() {
                       />
                     </div>
                     {errors.confirmPassword && (
-                      <p className="text-red-700 mt-1.5">{errors.confirmPassword.message}</p>
+                      <p className="text-red-700 mt-1.5">
+                        {errors.confirmPassword.message}
+                      </p>
                     )}
                   </div>
 
