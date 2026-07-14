@@ -4,6 +4,7 @@ import generateToken from "../utils/generateToken.js";
 import Users from "../models/usersModel.js";
 import { Env } from "../utils/env.js";
 import { sendWelcomeEmail } from "../email/emailHandler.js";
+import cloudinary from "../lib/cloudinary.js";
 
 const registerUser = asyncHandler(async (req, res) => {
   console.log("=== registerUser called ===");
@@ -91,6 +92,8 @@ const getProfileUser = asyncHandler(async (req, res) => {
 
 // Update User Profile
 const updateUserProfile = asyncHandler(async (req, res) => {
+  console.log(req.body);
+  const { profilePic } = req.body;
   const user = await Users.findById(req.user._id);
 
   if (user) {
@@ -100,15 +103,45 @@ const updateUserProfile = asyncHandler(async (req, res) => {
     if (req.body.password) {
       user.password = req.body.password || user.password;
     }
+    if (req.body.profilePic) {
+      const uploadResponse = await cloudinary.uploader.upload(
+        req.body.profilePic,
+      );
+      console.log("1, upload done");
 
+      user.profilePic = uploadResponse.secure_url;
+      console.log("user profile:", uploadResponse.secure_url);
+      console.log("2, profile updated");
+    }
+
+    // just to handle error cuz next function in usermodel its ancient
+    // try {
+    //   const updateUser = await user.save();
+    //   console.log("3. user saved");
+
+    //   res.status(200).json({
+    //     _id: updateUser._id,
+    //     name: updateUser.name,
+    //     email: updateUser.email,
+    //     profilePic: updateUser.profilePic,
+    //   });
+
+    //   console.log("4. response sent");
+    // } catch (err) {
+    //   console.log(err);
+    // }
     // update data of user
     const updateUser = await user.save();
+    console.log("saved profile:", updateUser.profilePic);
+
     res.status(200).json({
       _id: updateUser._id,
       name: updateUser.name,
       email: updateUser.email,
-      // password: updateUser.password,
+      password: updateUser.password,
+      profilePic: updateUser.profilePic,
     });
+    console.log("4. Response sent");
   } else {
     res.status(400);
     throw new Error("User Not Found");

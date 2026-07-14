@@ -70,7 +70,7 @@ function Login() {
                         className="w-full rounded-xl border border-slate-700 bg-slate-900 py-3 pl-10 pr-4 text-white"
                       />
                     </div>
-                    {errors.email && <p>{errors.email.message}</p>}
+                    {errors.email && <p className="text-red-600 z-10 mt-1.5" >{errors.email.message}</p>}
                   </div>
                   {/* password */}
                   <div>
@@ -101,7 +101,7 @@ function Login() {
                         )}
                       </button>
                     </div>
-                    {errors.password && <p>{errors.password.message}</p>}
+                    {errors.password && <p className="text-red-600 z-10 mt-1.5">{errors.password.message}</p>}
                   </div>
 
                   <button

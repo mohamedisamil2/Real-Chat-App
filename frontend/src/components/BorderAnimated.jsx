@@ -2,8 +2,11 @@ function BorderAnimated({ children }) {
   return (
     <div
       className="
-    w-full
     
+    flex
+    w-full
+    h-full
+    overflow-hidden
     rounded-2xl
     border
     border-transparent
