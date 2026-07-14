@@ -6,9 +6,11 @@ import cloudinary from "../lib/cloudinary.js";
 // Get All Contact
 const getAllContact = asyncHandler(async (req, res) => {
   console.log("req.user=", req.user);
-  const users = await Users.find({ _id: { $ne: req.user._id } }).select(
-    "-password",
-  );
+  const users = await Users.find({
+    _id: {
+      $ne: req.user._id,
+    },
+  }).select("-password");
   res.status(200).json(users);
 });
 
@@ -40,7 +42,7 @@ const sendMessage = asyncHandler(async (req, res) => {
   let imageUrl;
 
   if (image) {
-    const uploadImg = await cloudinary.uploader.upload(image)
+    const uploadImg = await cloudinary.uploader.upload(image);
     imageUrl = uploadImg.secure_url;
   }
 
@@ -48,7 +50,7 @@ const sendMessage = asyncHandler(async (req, res) => {
     senderId,
     reciverId,
     text,
-    image:imageUrl,
+    image: imageUrl,
   });
 
   // send message in real time if user online socket.io
@@ -65,9 +67,20 @@ const getChatPartner = asyncHandler(async (req, res) => {
   const message = await Messages.find({
     $or: [{ senderId: myId }, { reciverId: myId }],
   });
-  console.log("3- messages:", message);
-  res.status(200).json(message);
-  console.log("4- Response sent");
+
+  const partnerIds = [
+    ...new Set(
+      message.map((msg) =>
+        msg.senderId.toString() === myId.toString()
+          ? msg.reciverId.toString()
+          : msg.senderId.toString(),
+      ),
+    ),
+  ];
+  const chatPartners = await Users.find({
+    _id: { $in: partnerIds },
+  }).select("name profilePic email");
+  res.status(200).json(chatPartners);
 });
 
 export { getAllContact, sendMessage, getMessageByUserId, getChatPartner };

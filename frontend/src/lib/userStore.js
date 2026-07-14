@@ -28,7 +28,8 @@ export const authUser = create((set) => ({
       set({ auth: res.data });
       toast.success("User Created Successfully");
     } catch (err) {
-      toast.error(err?.data?.message || err.error);
+      toast.error("Invalid email or password");
+      console.error(err?.data?.message || err.error);
       set({ auth: null });
     } finally {
       set({ isSignUp: false });
@@ -41,7 +42,8 @@ export const authUser = create((set) => ({
       set({ auth: res.data });
       toast.success("User LoggedIn Successfully");
     } catch (err) {
-      toast.error(err?.data?.message || err.error);
+      toast.error("Invalid email or password");
+      console.error(err?.data?.message || err.error);
       set({ auth: null });
     } finally {
       set({ isSignIn: false });
@@ -55,6 +57,27 @@ export const authUser = create((set) => ({
     } catch (error) {
       toast.error("Error Logging out");
       console.log("Logout error:", error);
+    }
+  },
+  getProfile: async () => {
+    try {
+      await api.get("/user/profile");
+      set({ auth: null });
+      toast.success("User get Profile Successfully");
+    } catch (error) {
+      toast.error("Error get Profile ");
+      console.log("get Profile error:", error);
+    }
+  },
+  updateProfile: async (data) => {
+    try {
+      const res = await api.put("/user/profile", data);
+      set({ auth: res.data });
+      toast.success("User Update Profile Successfully");
+    } catch (error) {
+      toast.error("Error Update Profile");
+      console.log("Update Profile error:", error);
+      set({ auth: null });
     }
   },
 }));
