@@ -7,11 +7,9 @@ import messagesRoute from "./routes/messagesRoute.js";
 import { errorHandler, notFound } from "./middleware/errorMiddlerware.js";
 import { Env } from "../src/utils/env.js";
 import { db } from "./config/db.js";
+import { app, server } from "./lib/socket.js";
 
-// dotenv.config();
-db();
 const port = Env.PORT || 5000;
-const app = express();
 
 // MiddleWare
 app.use(express.json({limit: "20mb"}));
@@ -31,6 +29,8 @@ app.use("/api/message", messagesRoute);
 app.use(errorHandler);
 app.use(notFound);
 
-app.listen(port, () => {
+server.listen(port, () => {
   console.log(`server running in Port:${port} `);
+  db();
+
 });

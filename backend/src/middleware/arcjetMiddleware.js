@@ -5,9 +5,9 @@ import aj from "../lib/arcjet.js";
 export const arcjetProtection = asyncHandler(async (req, res, next) => {
   try {
     const decision = await aj.protect(req);
-    console.log("Denied:", decision.isDenied()); // just check
-    console.log("Reason:", decision.reason); // just check
-    console.log(decision); // just check
+    // console.log("Denied:", decision.isDenied()); // just check
+    // console.log("Reason:", decision.reason); // just check
+    // console.log(decision); // just check
     if (decision.isDenied()) {
       if (decision.reason.isRateLimit()) {
         // console.log("Rate Limit axceeded, Please try again later");  // just check

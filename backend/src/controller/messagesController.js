@@ -2,10 +2,11 @@ import asyncHandler from "express-async-handler";
 import Users from "../models/usersModel.js";
 import Messages from "../models/messagesModel.js";
 import cloudinary from "../lib/cloudinary.js";
+import { getReciverSocketId, io } from "../lib/socket.js";
 
 // Get All Contact
 const getAllContact = asyncHandler(async (req, res) => {
-  console.log("req.user=", req.user);
+  // console.log("req.user=", req.user);
   const users = await Users.find({
     _id: {
       $ne: req.user._id,
@@ -54,13 +55,18 @@ const sendMessage = asyncHandler(async (req, res) => {
   });
 
   // send message in real time if user online socket.io
+  const reciverSocketId = getReciverSocketId(reciverId);
+  if (reciverSocketId) {
+    io.to(reciverSocketId).emit("message", message);
+    console.log(message);
+  }
 
   res.status(201).json(message);
 });
 
 // Get chat partner
 const getChatPartner = asyncHandler(async (req, res) => {
-  console.log("1- Controller started");
+  // console.log("1- Controller started");
 
   const myId = req.user._id;
 

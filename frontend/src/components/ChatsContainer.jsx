@@ -3,14 +3,40 @@ import { messageStore } from "../lib/messageStore";
 import { authUser } from "../lib/userStore";
 import HeadChats from "./HeadChats";
 import NoChatsHistory from "./NoChatsHistory";
+import MessageInput from "./MessageInput";
+import { useRef } from "react";
 
 function ChatsContainer() {
-  const { getMessagesById, messages, selectedUser } = messageStore();
+  const {
+    getMessagesById,
+    messages,
+    selectedUser,
+    subscribeToMessage,
+    UnsubscribeFromMessage,
+  } = messageStore();
   const { auth } = authUser();
+
+  const messageEndRef = useRef(null);
 
   useEffect(() => {
     getMessagesById(selectedUser._id);
-  }, [getMessagesById, selectedUser]);
+    subscribeToMessage();
+
+    // clean up
+    return () => UnsubscribeFromMessage();
+  }, [
+    getMessagesById,
+    selectedUser,
+    subscribeToMessage,
+    UnsubscribeFromMessage,
+  ]);
+
+  // to scroll smooth
+  useEffect(() => {
+    if (messageEndRef.current) {
+      messageEndRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages]);
 
   return (
     <>
@@ -35,16 +61,23 @@ function ChatsContainer() {
                   )}
                   {msg.text && <p className="mt-2"> {msg.text}</p>}
                   <p className="text-xs ">
-                    {new Date(msg.createdAt).toISOString().slice(11, 16)}
+                    {new Date(msg.createdAt).toLocaleTimeString(undefined, {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
                   </p>
                 </div>
               </div>
             ))}
+            {/* scroll smooth */}
+            <div ref={messageEndRef} />
           </div>
         ) : (
           <NoChatsHistory name={selectedUser.name} />
         )}
       </div>
+      {/* input field */}
+      <MessageInput />
     </>
   );
 }

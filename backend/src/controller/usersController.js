@@ -7,8 +7,8 @@ import { sendWelcomeEmail } from "../email/emailHandler.js";
 import cloudinary from "../lib/cloudinary.js";
 
 const registerUser = asyncHandler(async (req, res) => {
-  console.log("=== registerUser called ===");
-  console.log(req.body);
+  // console.log("=== registerUser called ===");
+  // console.log(req.body);
   const { name, email, password } = req.body;
 
   // find User is Exists or not Exists
@@ -31,7 +31,7 @@ const registerUser = asyncHandler(async (req, res) => {
   if (user) {
     try {
       await sendWelcomeEmail(user.name, user.email, Env.CLIENT_URL);
-      console.log("");
+      // console.log("");
     } catch (error) {
       console.error("failed sending email:", error);
     }
@@ -92,7 +92,7 @@ const getProfileUser = asyncHandler(async (req, res) => {
 
 // Update User Profile
 const updateUserProfile = asyncHandler(async (req, res) => {
-  console.log(req.body);
+  // console.log(req.body);
   const { profilePic } = req.body;
   const user = await Users.findById(req.user._id);
 
@@ -107,11 +107,11 @@ const updateUserProfile = asyncHandler(async (req, res) => {
       const uploadResponse = await cloudinary.uploader.upload(
         req.body.profilePic,
       );
-      console.log("1, upload done");
+      // console.log("1, upload done");
 
       user.profilePic = uploadResponse.secure_url;
-      console.log("user profile:", uploadResponse.secure_url);
-      console.log("2, profile updated");
+      // console.log("user profile:", uploadResponse.secure_url);
+      // console.log("2, profile updated");
     }
 
     // just to handle error cuz next function in usermodel its ancient
@@ -132,7 +132,7 @@ const updateUserProfile = asyncHandler(async (req, res) => {
     // }
     // update data of user
     const updateUser = await user.save();
-    console.log("saved profile:", updateUser.profilePic);
+    // console.log("saved profile:", updateUser.profilePic);
 
     res.status(200).json({
       _id: updateUser._id,
