@@ -1,10 +1,13 @@
 import { useEffect } from "react";
 import { messageStore } from "../lib/messageStore";
 import UsersLoadingSkeleton from "./UsersLoadingSkeleton";
+import { authUser } from "../lib/userStore";
 
 function ContactsList() {
   const { getAllContact, setSelectedUser, allContacts, isUserLoading } =
     messageStore();
+
+  const { onlineUsers } = authUser();
 
   useEffect(() => {
     getAllContact();
@@ -12,6 +15,7 @@ function ContactsList() {
 
   if (isUserLoading) return <UsersLoadingSkeleton />;
 
+  // console.log("onlineUsers", onlineUsers);
   return (
     <>
       {allContacts.map((all) => (
@@ -22,7 +26,9 @@ function ContactsList() {
         >
           <div className="flex items-center gap-3">
             {/* todo: make it work with socket.io */}
-            <div className={`avatar online`}>
+            <div
+              className={`avatar ${onlineUsers.includes(all._id) ? "online" : "offline"}`}
+            >
               <div className="size-12 rounded-full">
                 <img src={all.profilePic || "/avatar.png"} alt={all.name} />
               </div>

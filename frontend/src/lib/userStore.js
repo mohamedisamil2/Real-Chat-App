@@ -1,18 +1,26 @@
 import { create } from "zustand";
 import { api } from "./axios";
 import toast from "react-hot-toast";
+import { io } from "socket.io-client";
 
-export const authUser = create((set) => ({
+const BASE_URL =
+  import.meta.env.MODE === "development" ? "http://localhost:5000" : "/";
+
+export const authUser = create((set, get) => ({
   auth: null,
   isSignIn: false,
   isChecking: true,
   isSignUp: false,
+  socket: null,
+  onlineUsers: [],
 
   checkAuth: async () => {
     // set({ isChecking: true })
     try {
       const res = await api.get("/user/check");
       set({ auth: res.data });
+
+      get().connectSocket();
     } catch (error) {
       console.log("Error in checkAuth:", error);
       set({ auth: null });
@@ -27,6 +35,7 @@ export const authUser = create((set) => ({
       const res = await api.post("/user", data);
       set({ auth: res.data });
       toast.success("User Created Successfully");
+      get().connectSocket();
     } catch (err) {
       toast.error("Invalid email or password");
       console.error(err?.data?.message || err.error);
@@ -41,6 +50,7 @@ export const authUser = create((set) => ({
       const res = await api.post("/user/login", data);
       set({ auth: res.data });
       toast.success("User LoggedIn Successfully");
+      get().connectSocket();
     } catch (err) {
       toast.error("Invalid email or password");
       console.error(err?.data?.message || err.error);
@@ -54,6 +64,7 @@ export const authUser = create((set) => ({
       await api.post("/user/logout");
       set({ auth: null });
       toast.success("User Logged out Successfully");
+      get().disconnectSocket();
     } catch (error) {
       toast.error("Error Logging out");
       console.log("Logout error:", error);
@@ -79,5 +90,31 @@ export const authUser = create((set) => ({
       console.log("Update Profile error:", error);
       set({ auth: null });
     }
+  },
+
+  connectSocket: () => {
+    const { auth } = get();
+    if (!auth || get().socket?.connected) return;
+    // console.log(auth);
+
+    const socket = io(BASE_URL, {
+      withCredentials: true,
+    });
+
+    socket.connect();
+    // console.log(socket);
+
+    set({ socket });
+
+    // listen for online user events
+    socket.on("getOnlineUsers", (userIds) => {
+      console.log("Received Online Users:", userIds);
+      set({ onlineUsers: userIds });
+    });
+  },
+
+  // disconnected users
+  disconnectSocket: () => {
+    if (get().socket?.connected) get().socket.disconnect();
   },
 }));
